@@ -1,7 +1,5 @@
 """MITRE ATT&CK framework mapping functionality."""
 
-import json
-
 import enterpriseattack
 import pandas as pd
 

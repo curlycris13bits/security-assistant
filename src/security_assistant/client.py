@@ -1,6 +1,7 @@
 """Anthropic client wrapper for security analysis."""
 
 import os
+
 from anthropic import Anthropic
 
 SYSTEM_PROMPT = """You are a cybersecurity expert assistant specializing in:
