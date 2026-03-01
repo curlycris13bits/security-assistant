@@ -1,6 +1,5 @@
 """Tests for MITRE ATT&CK mapper."""
 
-import pytest
 
 from security_assistant.mitre import MitreMapper
 
