@@ -54,3 +54,11 @@ src/security_assistant/
 ## Environment
 
 Requires `ANTHROPIC_API_KEY` environment variable, or pass `api_key` to `SecurityAssistant()`.
+
+## Definition of Done
+
+Run before considering any change complete:
+
+```bash
+ruff check src/ && mypy src/ && pytest
+```
