@@ -4,6 +4,8 @@ import os
 
 from anthropic import Anthropic
 
+DEFAULT_MODEL = "claude-sonnet-5-5"
+
 SYSTEM_PROMPT = """You are a cybersecurity expert assistant specializing in:
 - Threat intelligence analysis and report interpretation
 - MITRE ATT&CK framework mapping and TTP identification
@@ -35,13 +37,16 @@ class SecurityAssistant:
         self.conversation_history.append({"role": "user", "content": user_message})
 
         response = self.client.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=4096,
+            model=os.environ.get("SECASSIST_MODEL", DEFAULT_MODEL),
+            max_tokens=8192,
             system=SYSTEM_PROMPT,
             messages=self.conversation_history,
         )
 
-        assistant_message = response.content[0].text
+        # Newer models may return thinking blocks before the text; keep only text.
+        assistant_message = "".join(
+            block.text for block in response.content if block.type == "text"
+        )
         self.conversation_history.append({"role": "assistant", "content": assistant_message})
 
         return assistant_message
